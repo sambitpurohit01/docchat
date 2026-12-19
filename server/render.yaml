@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: docchat-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # set manually in the Render dashboard — your Atlas connection string
+      - key: JWT_SECRET
+        sync: false # set manually — generate with: openssl rand -base64 32
+      - key: CLIENT_ORIGIN
+        sync: false # set manually — your deployed frontend's URL, e.g. https://docchat.vercel.app
+      - key: EMBEDDING_API_KEY
+        sync: false # set manually — your Gemini key from aistudio.google.com/apikey
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+      - key: LLM_API_KEY
+        sync: false # same Gemini key works for both
+      - key: LLM_MODEL
+        value: gemini-2.5-flash

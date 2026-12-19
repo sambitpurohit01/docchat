@@ -1,0 +1,19 @@
+{
+  "name": "docchat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A document Q&A app with citations, RAG, and read-aloud captions",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "setup": "npm ci --prefix server && npm ci --prefix client",
+    "dev": "node scripts/dev.js",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "test:server": "npm test --prefix server",
+    "test:client": "npm test --prefix client",
+    "test": "npm run test:server && npm run test:client",
+    "build": "npm run build --prefix client"
+  }
+}
